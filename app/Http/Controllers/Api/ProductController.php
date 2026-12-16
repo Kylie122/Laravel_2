@@ -10,7 +10,12 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::with(['user', 'category'])
+        $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category_id' => ['nullable', 'integer'],
+        ]);
+
+        $query = Product::with(['user:id,name', 'category'])
             ->where('status', 'available');
 
         if ($request->filled('search')) {
