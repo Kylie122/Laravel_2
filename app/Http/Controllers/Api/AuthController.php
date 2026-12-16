@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use App\Models\User;
 
 class AuthController extends Controller
@@ -18,6 +19,7 @@ class AuthController extends Controller
             'message' => 'Logout successful!'
         ]);
     }
+
     public function login(Request $request)
     {
         $request->validate([
@@ -28,6 +30,11 @@ class AuthController extends Controller
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
+            Log::warning('Failed API login attempt', [
+                'email' => $request->input('email'),
+                'ip' => $request->ip(),
+            ]);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid email or password.'
