@@ -6,14 +6,19 @@ use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
     // Display all available products
-    
     public function index(Request $request)
     {
+        $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category' => ['nullable', 'integer'],
+        ]);
+
         $query = Product::with(['user', 'category'])
             ->where('status', 'available');
 
@@ -38,7 +43,6 @@ class ProductController extends Controller
 
         return view('welcome', compact('products', 'categories'));
     }
-
 
     // Show create product form
     public function create()
@@ -73,7 +77,7 @@ class ProductController extends Controller
     // Show edit product form
     public function edit(Product $product)
     {
-        abort_unless($product->user_id === Auth::id(), 403);
+        $this->authorizeOwner($product);
 
         $categories = Category::all();
 
@@ -83,7 +87,7 @@ class ProductController extends Controller
     // Update product
     public function update(Request $request, Product $product)
     {
-        abort_unless($product->user_id === Auth::id(), 403);
+        $this->authorizeOwner($product);
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
@@ -109,7 +113,7 @@ class ProductController extends Controller
     // Delete product
     public function destroy(Product $product)
     {
-        abort_unless($product->user_id === Auth::id(), 403);
+        $this->authorizeOwner($product);
 
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
@@ -123,7 +127,7 @@ class ProductController extends Controller
     // Mark a product as sold
     public function markAsSold(Product $product)
     {
-        abort_unless($product->user_id === Auth::id(), 403);
+        $this->authorizeOwner($product);
 
         $product->update([
             'status' => 'sold',
@@ -132,4 +136,17 @@ class ProductController extends Controller
         return redirect('/')->with('success', 'Product marked as sold!');
     }
 
+    // Only the owner may change a product; log blocked attempts
+    private function authorizeOwner(Product $product): void
+    {
+        if ($product->user_id !== Auth::id()) {
+            Log::warning('Blocked access to another user\'s product', [
+                'user_id' => Auth::id(),
+                'product_id' => $product->id,
+                'ip' => request()->ip(),
+            ]);
+
+            abort(403);
+        }
+    }
 }
