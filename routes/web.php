@@ -64,8 +64,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     ->name('admin.reports.status');
     Route::delete('/admin/reports/{report}', [AdminController::class, 'deleteReport'])
     ->name('admin.reports.delete');
-    Route::delete('/admin/products/{product}', [AdminController::class, 'deleteProduct'])
-    ->name('admin.products.delete');
 });
 
 // Public homepage
