@@ -1,5 +1,5 @@
 
-/* CampusHub Main Styling */
+/* CampusHub Blue Theme */
 
 * {
     box-sizing: border-box;
@@ -7,8 +7,8 @@
 
 body.ch-shell {
     margin: 0;
-    background: #f5f6f8;
-    color: #252525;
+    background: #f3f4f6;
+    color: #1f2937;
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -19,17 +19,19 @@ body.ch-shell {
 
 /* Navigation */
 .ch-nav {
-    background: #c65402;
-    color: white;
+    background: #ffffff;
+    color: #1f2937;
     padding: 16px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
 }
 
 .ch-brand {
-    color: white;
+    color: #1d4ed8;
     font-size: 25px;
     font-weight: 800;
     text-decoration: none;
@@ -39,11 +41,12 @@ body.ch-shell {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex-wrap: wrap;
 }
 
 .ch-nav a,
 .ch-nav-text {
-    color: white;
+    color: #374151;
     text-decoration: none;
 }
 
@@ -55,43 +58,42 @@ body.ch-shell {
 .ch-button {
     display: inline-block;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 11px 18px;
     font-weight: 700;
     font-size: 14px;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .ch-button:hover {
-    opacity: 0.85;
     transform: translateY(-1px);
 }
 
 .ch-button-light {
-    background: white;
-    color: #c65402 !important;
+    background: #2563eb;
+    color: white !important;
 }
 
 .ch-button-outline-light {
-    background: transparent;
-    border: 1px solid white;
-    color: white;
+    background: white;
+    border: 1px solid #2563eb;
+    color: #2563eb !important;
 }
 
 .ch-button-dark {
-    background: #292929;
+    background: #1e40af;
     color: white;
 }
 
 .ch-button-muted {
     background: #e5e7eb;
-    color: #333;
+    color: #374151;
 }
 
 .ch-button-danger {
-    background: #dc3545;
+    background: #dc2626;
     color: white;
 }
 
@@ -102,7 +104,7 @@ body.ch-shell {
 
 /* Hero */
 .ch-hero {
-    background: linear-gradient(135deg, #c65402, #ed812b);
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
     color: white;
     padding: 65px 0 75px;
 }
@@ -116,33 +118,36 @@ body.ch-shell {
 .ch-hero p {
     font-size: 16px;
     margin-bottom: 28px;
-    color: #fff4e9;
+    color: #eff6ff;
 }
 
+/* Search */
 .ch-search {
     display: flex;
     gap: 10px;
     background: white;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: 12px;
     max-width: 850px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
 }
 
 /* Inputs */
 .ch-input {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
     font-size: 14px;
-    background: white;
-    color: #333;
+    background: #f9fafb;
+    color: #1f2937;
     outline: none;
 }
 
 .ch-input:focus {
-    border-color: #c65402;
-    box-shadow: 0 0 0 3px rgba(198, 84, 2, 0.12);
+    background: white;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
 
 .ch-select {
@@ -161,26 +166,26 @@ body.ch-shell {
     padding: 9px 17px;
     border-radius: 30px;
     background: white;
-    color: #555;
+    color: #4b5563;
     text-decoration: none;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e5e7eb;
     font-size: 13px;
     font-weight: 600;
 }
 
 .ch-chip-active,
 .ch-chip:hover {
-    background: #c65402;
+    background: #2563eb;
     color: white;
-    border-color: #c65402;
+    border-color: #2563eb;
 }
 
-/* Panels and products */
+/* Panels and Products */
 .ch-panel {
     background: white;
-    border: 1px solid #e9e9e9;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
     overflow: hidden;
 }
 
@@ -205,6 +210,12 @@ body.ch-shell {
 .ch-product-card {
     display: flex;
     flex-direction: column;
+    transition: .2s;
+}
+
+.ch-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
 }
 
 .ch-product-image,
@@ -218,8 +229,8 @@ body.ch-shell {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f0f0f0;
-    color: #888;
+    background: #f3f4f6;
+    color: #9ca3af;
 }
 
 .ch-product-body {
@@ -231,8 +242,8 @@ body.ch-shell {
 }
 
 .ch-badge {
-    background: #fff0e5;
-    color: #c65402;
+    background: #dbeafe;
+    color: #1d4ed8;
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 11px;
@@ -245,21 +256,21 @@ body.ch-shell {
 }
 
 .ch-product-desc {
-    color: #777;
+    color: #6b7280;
     font-size: 13px;
     line-height: 1.5;
     margin: 0;
 }
 
 .ch-price {
-    color: #c65402;
+    color: #2563eb;
     font-size: 20px;
     font-weight: 800;
     margin: 5px 0;
 }
 
 .ch-meta {
-    color: #888;
+    color: #9ca3af;
     font-size: 12px;
     margin: 0;
 }
@@ -271,7 +282,7 @@ body.ch-shell {
     margin-top: 10px;
 }
 
-/* Reports and alerts */
+/* Reports and Alerts */
 .ch-report {
     width: 100%;
     font-size: 13px;
@@ -279,7 +290,7 @@ body.ch-shell {
 
 .ch-report summary {
     cursor: pointer;
-    color: #c65402;
+    color: #2563eb;
     font-weight: 700;
     margin-bottom: 10px;
 }
