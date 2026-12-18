@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="{{ asset('css/campushub.css') }}">
 </head>
 
-<body class="bg-gray-100 min-h-screen flex items-center justify-center px-4 py-8">
+<body class="ch-auth-page">
 
-    <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-lg border border-gray-200 w-full max-w-md">
+    <div class="ch-auth-card">
 
         <!-- Logo / Heading -->
         <div class="text-center mb-8">
